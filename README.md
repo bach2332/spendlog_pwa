@@ -143,7 +143,8 @@ Technical notes and caveats:
 
 ## Updating and versioning
 
-- The footer shows `Spendlog · vYYYYMMDD`. Change that date in `index.html` when you release so you can tell whether a device has the new build.
+- The footer shows `Spendlog · vYYYYMMDD` plus a letter for the release of that day: the first release on a date is `A`, then `B`, `C`, `D`… (e.g. `v20261128A`, `v20261128B`). Update it in `index.html` on every release so you can tell whether a device has the new build.
+- Entering an amount of 1 billion VND or more asks for confirmation ("Đúng, lưu" / "Nhập lại") before saving, to catch extra zeros.
 - `sw.js` has a `VERSION` constant. **Bump it only when `sw.js`, `manifest.webmanifest` or the icons change** (they are precached). Editing `index.html` alone does not require it.
 - The service worker loads `index.html` from the network first (bypassing the HTTP cache) and falls back to the cached copy offline. When a new service worker takes over, the page reloads once automatically.
 - Requests to other origins (GitHub API, Zalo) bypass the service worker.

@@ -309,7 +309,7 @@ table.rt tfoot td{font-weight:700;font-size:16px;border-top:2px solid var(--text
     </div>
     <a class="menu" id="s-guide" href="#help" data-hs=""><span>Hướng dẫn sử dụng (User Guide)</span><span class="mut">›</span></a>
   </section>
-  <footer class="ft">Spendlog · v20261111</footer>
+  <footer class="ft">Spendlog · v20261128A</footer>
 </main>
 
 <nav class="tabs">
@@ -647,9 +647,18 @@ $('#a-cats').onclick=e=>{const b=e.target.closest('[data-c]');if(b)setAddCat(b.d
 $('#a-date').addEventListener('change',dLabel);
 $('#a-note').addEventListener('input',e=>{const c=sugCat[e.target.value.trim().toLowerCase()];if(c)setAddCat(c)});
 $('#a-note').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#a-save').click()}});
-$('#a-save').onclick=()=>{
+const BIG_AMOUNT=1000000000;   /* từ 1 tỷ đồng trở lên: hỏi lại trước khi lưu (đề phòng nhập thừa số 0) */
+let saveBusy=false;
+$('#a-save').onclick=async()=>{
+  if(saveBusy)return;
   const date=$('#a-date').value||today(),note=$('#a-note').value.trim(),category=$('#a-cat').value,amount=kval($('#a-amt'));
   if(!amount){toast('Nhập số tiền');$('#a-amt').focus();return}
+  if(amount>=BIG_AMOUNT){
+    saveBusy=true;
+    const ok=await askConfirm('Số tiền '+money(amount)+' (từ 1 tỷ đồng trở lên).\nCó thể bạn đã nhập thừa số 0.\nBạn đã nhập đúng chưa?','Đúng, lưu','Nhập lại');
+    saveBusy=false;
+    if(!ok){$('#a-amt').focus();$('#a-amt').select();return}
+  }
   const it={id:uid(),date,note,category,amount};data.items.push(it);zlNew(it);
   $('#a-note').value='';$('#a-amt').value='';kRefresh($('#a-amt'));
   toast('Đã lưu '+money(amount));
@@ -658,9 +667,9 @@ $('#a-save').onclick=()=>{
 $('#a-amt').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#a-note').focus()}});
 
 /* Hộp xác nhận tự vẽ (hộp thoại gốc của trình duyệt có thể bị chặn) */
-function askConfirm(msg,yes){
+function askConfirm(msg,yes,no){
   return new Promise(res=>{
-    $('#cf-msg').textContent=msg;$('#cf-yes').textContent=yes||'Xác nhận';$('#cf').classList.add('on');
+    $('#cf-msg').textContent=msg;$('#cf-yes').textContent=yes||'Xác nhận';$('#cf-no').textContent=no||'Hủy';$('#cf').classList.add('on');
     const done=v=>{$('#cf').classList.remove('on');$('#cf-yes').onclick=$('#cf-no').onclick=$('#cf').onclick=null;res(v)};
     $('#cf-yes').onclick=()=>done(true);$('#cf-no').onclick=()=>done(false);
     $('#cf').onclick=e=>{if(e.target.id==='cf')done(false)};
