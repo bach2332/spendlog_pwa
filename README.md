@@ -19,6 +19,7 @@ A fast daily expense logger that runs entirely in the browser as an installable 
 | **GitHub Gist storage** | Data syncs to a secret Gist; works across devices with the same token and Gist ID. |
 | **Zalo notifications** | Optional, **experimental**: a Zalo bot message for each new or edited entry. |
 | **Weather** | A strip at the top shows today's weather for Ho Chi Minh City (temperature, high/low, rain chance, humidity) from the free [Open-Meteo](https://open-meteo.com/) API (no key). Cached for 30 minutes; if offline, the last value is shown marked as old; if nothing is available the strip is hidden. |
+| **Sync button** | The round button at the top-right of every screen spins while syncing. Tap it to open the sync panel: last check time, a manual **Đồng bộ ngay** button (pushes unsent changes, otherwise pulls the latest from the Gist) and a log of recent activity: ⬆️ pushes and ⬇️ pulls with who (Git ID, or "Máy xxxx" if none is set; the last writer is stored in `meta` in the Gist) and what changed (added / deleted / edited entries, category moves, budget). An orange dot means there are changes not yet pushed. The log is kept on each device (last 40 events). |
 | **Offline** | The app shell and the last synced data are cached on the device. |
 | **User Guide** | Built-in popup with setup instructions (GitHub, Zalo). |
 
@@ -71,7 +72,7 @@ Pick a time range (presets: today, this week, this month, last month, this year,
 ### Settings
 - **GitHub connection** and **Log out** (clears the token and local cache from this device; the Gist is untouched).
 - **Monthly budget** (in thousands, `0` disables it).
-- **Categories** (default: Ăn uống, Đi lại, Nhà cửa, Mua sắm, Con cái, Giải trí, Sức khỏe, Khác). Deleting a category does not change existing entries.
+- **Categories** (default: Ăn uống, Đi lại, Nhà cửa, Mua sắm, Con cái, Giải trí, Sức khỏe, Khác). Each row shows how many expenses use the category, a colour picker (tap the circle), **Sửa tên** (rename; all expenses using it are renamed too) and **Xóa**. Deleting a category that is in use requires choosing another category: its expenses are moved there first. An unused category is deleted after a simple confirmation. Colours are stored in the Gist (`colors`).
 - **CSV import**.
 - **Zalo notifications** (experimental).
 - **User Guide** popup, also linked from each connection section.
