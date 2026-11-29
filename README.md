@@ -17,7 +17,7 @@ A fast daily expense logger that runs entirely in the browser as an installable 
 | **CSV import** | Bulk-import entries from a CSV file with a simple format (see below). |
 | **Monthly budget** | Set a limit; the progress bar turns amber at 80% and red at 100%. |
 | **GitHub Gist storage** | Data syncs to a secret Gist; works across devices with the same token and Gist ID. |
-| **Zalo notifications** | Optional, **experimental**: a Zalo bot message for each new or edited entry. |
+| **Zalo notifications** | Optional, **experimental**: a Zalo bot message for each new, edited or deleted entry (not for category, budget or CSV import changes). |
 | **Weather** | A strip at the top shows today's weather for Ho Chi Minh City (temperature, high/low, rain chance, humidity) from the free [Open-Meteo](https://open-meteo.com/) API (no key). Cached for 30 minutes; if offline, the last value is shown marked as old; if nothing is available the strip is hidden. |
 | **Sync button** | The round button at the top-right of every screen spins while syncing. Tap it to open the sync panel: last check time, a manual **Đồng bộ ngay** button (pushes unsent changes, otherwise pulls the latest from the Gist) and a log of recent activity: ⬆️ pushes and ⬇️ pulls with who (Git ID, or "Máy xxxx" if none is set; the last writer is stored in `meta` in the Gist) and what changed (added / deleted / edited entries, category moves, budget). An orange dot means there are changes not yet pushed. The log is kept on each device (last 40 events). |
 | **Offline** | The app shell and the last synced data are cached on the device. |

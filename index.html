@@ -299,7 +299,7 @@ input[type=color]::-moz-color-swatch{border:0;border-radius:50%}
     <div class="card">
       <h2>Thông báo Zalo <span class="chip" style="background:var(--warn);color:#fff;vertical-align:middle">Thử nghiệm</span></h2>
       <div class="mut" style="margin-bottom:4px"><b>Tính năng đang thử nghiệm</b>: chưa kiểm chứng đầy đủ với Zalo Bot thật, tin nhắn có thể không đến hoặc không báo lỗi.</div>
-      <div class="mut">Tùy chọn. Điền đủ <b>Bot token</b> và <b>Chat ID</b> thì mới bật. Để trống thì app chạy bình thường, không gửi gì. Mỗi khoản chi <b>thêm mới</b> hoặc <b>sửa</b> gửi đúng 1 tin.</div>
+      <div class="mut">Tùy chọn. Điền đủ <b>Bot token</b> và <b>Chat ID</b> thì mới bật. Để trống thì app chạy bình thường, không gửi gì. Mỗi khoản chi <b>thêm mới</b>, <b>sửa</b> hoặc <b>xóa</b> gửi đúng 1 tin.</div>
       <label>Bot token</label>
       <input type="password" id="z-token" placeholder="123456:ABC..." autocomplete="off">
       <label>Chat ID</label>
@@ -332,7 +332,7 @@ input[type=color]::-moz-color-swatch{border:0;border-radius:50%}
     </div>
     <a class="menu" id="s-guide" href="#help" data-hs=""><span>Hướng dẫn sử dụng (User Guide)</span><span class="mut">›</span></a>
   </section>
-  <footer class="ft">Spendlog · v20261129A</footer>
+  <footer class="ft">Spendlog · v20261129B</footer>
 </main>
 
 <nav class="tabs">
@@ -879,7 +879,7 @@ $('#e-del').onclick=async()=>{
   const i=data.items.find(x=>x.id===editId);if(!i)return closeM();
   if(!await askConfirm('Xóa khoản chi này?\nApp giữ lại khoản gốc và thêm một dòng "Xóa" với số tiền âm.','Xóa'))return;
   const r={id:uid(),date:i.date,note:'Xóa: '+(i.note||''),category:i.category,amount:-i.amount,type:'void',ref:i.id,at:new Date().toISOString()};
-  i.voidedBy=r.id;data.items.push(r);
+  i.voidedBy=r.id;data.items.push(r);zlDel(i);
   closeM();renderAll();save();toast('Đã xóa (ghi dòng âm)');
 };
 
@@ -1107,7 +1107,7 @@ const ZK={t:'zl_token',c:'zl_chat'};
 const ZAPI='https://bot-api.zaloplatforms.com/bot';
 function zlCfg(){let t='',c='';try{t=localStorage.getItem(ZK.t)||'';c=localStorage.getItem(ZK.c)||''}catch(e){}return t&&c?{t,c}:null}
 function zlLink(){const t=$('#z-token').value.trim();$('#z-link').href=/^[\w:.\-]+$/.test(t)?ZAPI+t+'/getUpdates':'#'}
-function zlState(){$('#z-state').textContent=zlCfg()?'Đang bật: khoản chi mới hoặc được sửa sẽ gửi tin Zalo.':'Đang tắt: không gửi tin nhắn.'}
+function zlState(){$('#z-state').textContent=zlCfg()?'Đang bật: khoản chi mới, được sửa hoặc bị xóa sẽ gửi tin Zalo.':'Đang tắt: không gửi tin nhắn.'}
 function zlFill(){
   const z=zlCfg();
   if(document.activeElement!==$('#z-token'))$('#z-token').value=z?z.t:'';
@@ -1122,6 +1122,10 @@ function zlSend(text){
 function zlNew(it){
   const day=sum(data.items.filter(x=>x.date===it.date));
   zlSend('🆕 Chi tiêu mới\n'+money(it.amount)+(it.note?' · '+it.note:'')+'\nDanh mục: '+it.category+' · '+dmy(it.date)+'\nTổng ngày '+dmy(it.date).slice(0,5)+': '+money(day));
+}
+function zlDel(i){
+  const day=sum(data.items.filter(x=>x.date===i.date));
+  zlSend('🗑️ Đã xóa khoản chi\n'+money(i.amount)+(i.note?' · '+i.note:'')+'\nDanh mục: '+i.category+' · '+dmy(i.date)+'\nTổng ngày '+dmy(i.date).slice(0,5)+' sau khi xóa: '+money(day));
 }
 function zlEdit(i,oldN,oldC){
   const ch=[];
@@ -1198,7 +1202,7 @@ const HELP=[
 <li><b>Thống kê:</b> biểu đồ theo ngày và theo danh mục. Bấm vào một danh mục để xem các khoản chi tạo nên số tiền đó.</li>
 <li><b>Lọc:</b> lọc theo thời gian, danh mục, từ khóa, số tiền, rồi bấm Review để xem bảng tổng.</li>
 <li><b>Cài đặt:</b> ngân sách tháng, danh mục, import từ file CSV, kết nối GitHub, Zalo.</li>
-<li><b>Thông báo</b> qua Zalo mỗi khi có khoản chi mới hoặc được sửa (tùy chọn, đang thử nghiệm).</li>
+<li><b>Thông báo</b> qua Zalo mỗi khi có khoản chi mới, được sửa hoặc bị xóa (tùy chọn, đang thử nghiệm).</li>
 </ul>
 <p><b>Dành cho ai?</b> Cá nhân hoặc gia đình muốn tự theo dõi chi tiêu mà không cần kiến thức kỹ thuật. Dữ liệu là của riêng bạn, lưu trong tài khoản GitHub của bạn.</p>`},
 {id:'how',group:'',title:'B. Cách thức hoạt động',html:`
